@@ -20,6 +20,10 @@ return {
                 width = 32,
                 mappings = {
                     ["<cr>"] = "open",
+                    ["<leader>n"] = "add",
+                    ["<leader>n"] = "add",
+                    ["<leader>d"] = "delete",
+                    ["<leader>D"] = "delete",
                 },
             }
 

@@ -70,7 +70,7 @@ local groups = {
   Label        = { fg = c.keyword },
   Operator     = { fg = c.operator },
   Keyword      = { fg = c.keyword },
-  Exception    = { fg = c.keyword },
+  Exception    = { fg = c.keyword }, 
   PreProc      = { fg = c.keyword },
   Include      = { fg = c.keyword },
   Define       = { fg = c.keyword },
@@ -114,6 +114,11 @@ local groups = {
   DiagnosticUnderlineWarn    = { undercurl = true, sp = c.warn },
   DiagnosticUnderlineInfo    = { undercurl = true, sp = c.info },
   DiagnosticUnderlineHint    = { undercurl = true, sp = c.hint },
+
+  -- Neo-tree Git
+  NeoTreeGitAdded            = { fg = "#4bbd60" },
+  NeoTreeGitUntracked        = { fg = "#ed2f4f" },
+  NeoTreeGitModified         = { fg = "#ed9224" },
 }
 
 for group, opts in pairs(groups) do
