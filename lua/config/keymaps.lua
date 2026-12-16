@@ -182,11 +182,20 @@ end
 -- leader 1 focus tree
 vim.keymap.set("n", "<leader>1", "<cmd>Neotree focus<cr>")
 
--- Focus NeoTree on ESC
+-- Focus code window on ESC from NeoTree
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "neo-tree",
     callback = function(args)
-        vim.keymap.set("n", "<Esc>", "<C-w>p", { buffer = args.buf, silent = true })
+        vim.keymap.set("n", "<Esc>", function()
+            for _, win in ipairs(vim.api.nvim_list_wins()) do
+                local buf = vim.api.nvim_win_get_buf(win)
+                if vim.bo[buf].buftype == "" then
+                    vim.api.nvim_set_current_win(win)
+                    return
+                end
+            end
+            vim.cmd("wincmd p")
+        end, { buffer = args.buf, silent = true })
     end,
 })
 
