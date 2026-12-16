@@ -14,9 +14,14 @@ end
 vim.opt.rtp:prepend(lazypath)
 --
 
+local spec = {
+  { import = "plugins" },
+}
+
+if vim.fn.filereadable(vim.fn.stdpath("config") .. "/.no-lsp") == 0 then
+  table.insert(spec, { import = "lsp.plugins" })
+end
+
 require("lazy").setup({
-  spec = {
-    { import = "plugins" },
-    { import = "lsp.plugins" },
-  },
+  spec = spec,
 })

@@ -16,11 +16,15 @@ vim.opt.guicursor = "n-v-c-sm:hor20,i-ci-ve-t:ver25,r-cr-o:hor20"
 
 vim.opt.showtabline = 2
 
+local no_lsp = vim.fn.filereadable(vim.fn.stdpath("config") .. "/.no-lsp") == 1
+
 -- Lazy.nvim
 require("config.lazy")
 
 -- LSP
-require("config.lsp")
+if not no_lsp then
+    require("config.lsp")
+end
 
 -- Keymaps & Autocmds
 require("config.keymaps")
